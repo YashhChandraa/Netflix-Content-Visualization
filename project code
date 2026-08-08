@@ -1,0 +1,86 @@
+# Netflix Content Analysis
+# Import required library
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("../data/netflix_titles.csv")
+
+# Display first five rows
+print("First Five Records")
+print(df.head())
+
+# Dataset information
+print("\nDataset Information")
+print(df.info())
+
+# Missing values
+print("\nMissing Values")
+print(df.isnull().sum())
+
+# Number of Movies and TV Shows
+print("\nContent Type")
+print(df["type"].value_counts())
+
+# Top 10 Countries
+print("\nTop Countries")
+print(df["country"].value_counts().head(10))
+
+# Ratings
+print("\nRatings")
+print(df["rating"].value_counts())
+
+# Latest Release Year
+print("\nLatest Release Year")
+print(df["release_year"].max())
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("../data/netflix_titles.csv")
+
+# -----------------------------
+# Movies vs TV Shows
+# -----------------------------
+plt.figure(figsize=(6,4))
+df["type"].value_counts().plot(kind="bar")
+plt.title("Movies vs TV Shows")
+plt.xlabel("Content Type")
+plt.ylabel("Count")
+plt.tight_layout()
+plt.savefig("../images/content_type.png")
+plt.show()
+
+# -----------------------------
+# Top 10 Countries
+# -----------------------------
+plt.figure(figsize=(8,5))
+df["country"].value_counts().head(10).plot(kind="bar")
+plt.title("Top 10 Content Producing Countries")
+plt.xlabel("Country")
+plt.ylabel("Count")
+plt.tight_layout()
+plt.savefig("../images/top_countries.png")
+plt.show()
+
+# -----------------------------
+# Ratings
+# -----------------------------
+plt.figure(figsize=(7,5))
+df["rating"].value_counts().plot(kind="pie", autopct="%1.1f%%")
+plt.ylabel("")
+plt.title("Content Ratings")
+plt.tight_layout()
+plt.savefig("../images/ratings.png")
+plt.show()
+
+# -----------------------------
+# Release Year Trend
+# -----------------------------
+plt.figure(figsize=(8,5))
+df["release_year"].value_counts().sort_index().plot(kind="line")
+plt.title("Content Released by Year")
+plt.xlabel("Release Year")
+plt.ylabel("Number of Titles")
+plt.tight_layout()
+plt.savefig("../images/release_years.png")
+plt.show()
